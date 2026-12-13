@@ -14,4 +14,4 @@ _shader_parameters = {
 &"private": null,
 &"region_blend": null
 }
-show_checkered = true
+show_region_grid = true

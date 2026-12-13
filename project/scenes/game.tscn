@@ -23,6 +23,7 @@ background_mode = 2
 background_energy_multiplier = 0.6
 sky = SubResource("Sky_ika0t")
 ambient_light_source = 3
+volumetric_fog_enabled = true
 volumetric_fog_density = 0.1
 volumetric_fog_albedo = Color(1, 0.75686276, 0.39215687, 1)
 volumetric_fog_length = 24.0
@@ -68,13 +69,15 @@ environment = SubResource("Environment_wl5oy")
 transform = Transform3D(1, 0, 0, 0, -0.18190002, 0.9833171, 0, -0.9833171, -0.18190002, 0, 9.925859, 0)
 shadow_enabled = true
 
-[node name="Terrain3D" type="Terrain3D" parent="World" unique_id=1988696820 node_paths=PackedStringArray("light_target")]
+[node name="Terrain3D" type="Terrain3D" parent="World" unique_id=1988696820 node_paths=PackedStringArray("light_target", "collision_target")]
 data_directory = "res://world"
 material = ExtResource("2_gee14")
 assets = ExtResource("3_0tnpc")
 light_target = NodePath("../DirectionalLight3D")
+show_grid = true
+collision_target = NodePath("../../Crawler/Player3D")
 displacement_sharpness = 0.5
-show_checkered = true
+show_region_grid = true
 top_level = true
 metadata/_edit_lock_ = true
 
@@ -85,11 +88,11 @@ metadata/_custom_type_script = "uid://dbndw8p05yam7"
 [node name="Landmarks" type="Node3D" parent="World" unique_id=1965018691]
 
 [node name="CSGMesh3D" type="CSGMesh3D" parent="World/Landmarks" unique_id=1211798802]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -233.11267, 12, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.864166, 12, 125.991974)
 mesh = SubResource("CylinderMesh_wl5oy")
 
 [node name="Crawler" parent="." unique_id=1698191730 instance=ExtResource("3_lbhrr")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5606167, 0)
+transform = Transform3D(-0.06250493, 0, -0.99804467, 0, 1, 0, 0.99804467, 0, -0.06250493, -188.26895, 2.5606167, -169.9504)
 
 [node name="Player3D" parent="Crawler" unique_id=1963627922 instance=ExtResource("1_uwrxv")]
 process_mode = 1
