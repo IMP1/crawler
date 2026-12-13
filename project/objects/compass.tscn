@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://bfc7rj51x2uhv"]
 
+[ext_resource type="Script" uid="uid://da1vbdhg0bt5i" path="res://objects/compass.gd" id="1_s7s71"]
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pcvnd"]
 albedo_color = Color(0.52156866, 0.5019608, 0.4509804, 1)
 metallic = 1.0
@@ -15,6 +17,7 @@ albedo_color = Color(0.8745098, 0, 0, 1)
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8f6u4"]
 
 [node name="Compass" type="Node3D" unique_id=259943680]
+script = ExtResource("1_s7s71")
 
 [node name="Cover" type="CSGBox3D" parent="." unique_id=1875306063]
 size = Vector3(0.3857422, 0.16880798, 0.47558594)

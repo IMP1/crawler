@@ -24,6 +24,8 @@ var speed: float = 0
 @onready var _airlock_button_outer_1 := $Buttons/OuterAirlock1/Area3D as Button3D
 @onready var _airlock_button_outer_2 := $Buttons/OuterAirlock2/Area3D as Button3D
 @onready var _driving_controls := $Controls/DrivingControls as DrivingControls3D
+@onready var _mileometer := $Controls/Mileometer as Mileometer3D
+@onready var _compass := $Controls/Compass as Compass3D # TODO: Set haywire when in a sandstorm
 @onready var _chair_button := $Controls/Chair/Button3D as Button3D
 @onready var _exit_raycast := $ExitPoint as RayCast3D
 @onready var _entry_point := $EntryPoint as Node3D
@@ -59,6 +61,7 @@ func _physics_process(delta: float) -> void:
 	if speed:
 		var direction := (global_transform.basis * Vector3.FORWARD).normalized()
 		var velocity := Vector3(1, 0, 1) * direction * speed * delta
+		_mileometer.increase_distance(velocity.length())
 		global_position += velocity
 	if turning_speed:
 		rotation_degrees.y += turning_speed * delta
@@ -84,6 +87,7 @@ func enter_crawler(player: Player3D) -> void:
 func sit_down(player: Player3D) -> void:
 	is_player_sitting = true
 	player.ignoring_movement = true
+	player.velocity = Vector3.ZERO
 	player.global_position = _sitting_point.global_position
 	player.rotation = _sitting_point.rotation
 
