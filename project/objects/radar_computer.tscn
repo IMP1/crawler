@@ -1,0 +1,220 @@
+[gd_scene format=3 uid="uid://mi67tqsk7f5v"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jm57a"]
+albedo_color = Color(0.7263581, 0.560343, 0.40902072, 1)
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_aq15r"]
+viewport_path = NodePath("LogViewport")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3xtjn"]
+resource_local_to_scene = true
+albedo_color = Color(0, 1, 0, 1)
+albedo_texture = SubResource("ViewportTexture_aq15r")
+
+[sub_resource type="QuadMesh" id="QuadMesh_jm57a"]
+material = SubResource("StandardMaterial3D_3xtjn")
+size = Vector2(0.6, 0.45)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vqafd"]
+albedo_color = Color(0.26666668, 0.26666668, 0.26666668, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bew7m"]
+albedo_color = Color(0.33333334, 0.44313726, 1, 1)
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_jm57a"]
+viewport_path = NodePath("MapViewport")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_aq15r"]
+resource_local_to_scene = true
+albedo_color = Color(0, 1, 0, 1)
+albedo_texture = SubResource("ViewportTexture_jm57a")
+
+[sub_resource type="QuadMesh" id="QuadMesh_wl5oy"]
+material = SubResource("StandardMaterial3D_aq15r")
+size = Vector2(0.6, 0.45)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_aq15r"]
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 128
+corner_radius_top_right = 128
+corner_radius_bottom_right = 128
+corner_radius_bottom_left = 128
+
+[node name="RadarComputer" type="Node3D" unique_id=550594428]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1212312545]
+size = Vector3(0.81640625, 0.86083984, 1.234375)
+material = SubResource("StandardMaterial3D_jm57a")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGBox3D" unique_id=1425997065]
+transform = Transform3D(0.9396926, 0.34202012, 0, -0.34202012, 0.9396926, 0, 0, 0, 1, -0.6822593, 0.1334877, 0)
+operation = 2
+size = Vector3(1, 1, 1.4472656)
+material = SubResource("StandardMaterial3D_jm57a")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGBox3D/CSGBox3D" unique_id=26127679]
+transform = Transform3D(1.000002, 2.9802322e-07, 0, -2.9802322e-07, 1.000002, 0, 0, 0, 1, 0.052072585, -0.04547237, -0.10719317)
+size = Vector3(1, 0.6, 0.8)
+material = SubResource("StandardMaterial3D_jm57a")
+
+[node name="Log" type="MeshInstance3D" parent="CSGBox3D" unique_id=1189248964]
+transform = Transform3D(-4.371139e-08, 0.3420201, -0.93969256, 0, 0.93969256, 0.3420201, 1, 1.4950173e-08, -4.1075264e-08, -0.18339303, -0.102715254, -0.10719317)
+mesh = SubResource("QuadMesh_jm57a")
+
+[node name="Dial" type="CSGCylinder3D" parent="CSGBox3D" unique_id=290233400]
+transform = Transform3D(0.34202018, -0.9396927, 0, 0.9396927, 0.34202018, 0, 0, 0, 1, -0.23940891, -0.22065249, 0.4689501)
+radius = 0.06298828
+height = 0.11383057
+sides = 12
+material = SubResource("StandardMaterial3D_vqafd")
+
+[node name="PingButton" type="CSGCylinder3D" parent="CSGBox3D" unique_id=1413615773]
+transform = Transform3D(0.34202018, -0.9396927, 0, 0.9396927, 0.34202018, 0, 0, 0, 1, -0.04635723, 0.31601557, -0.0023036003)
+radius = 0.03564453
+height = 0.100860596
+sides = 12
+material = SubResource("StandardMaterial3D_bew7m")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=465801595]
+transform = Transform3D(0.9967803, 0.08018162, 0, -0.08018162, 0.9967803, 0, 0, 0, 1, 0.22614926, 0.6406885, 0)
+size = Vector3(0.3046875, 1, 1)
+material = SubResource("StandardMaterial3D_jm57a")
+
+[node name="Map" type="MeshInstance3D" parent="CSGBox3D2" unique_id=1244337281]
+transform = Transform3D(-4.371139e-08, 0, -1, -1.5543122e-15, 1, 0, 1, 0, -4.371139e-08, -0.16434579, 0.1356039, 0)
+mesh = SubResource("QuadMesh_wl5oy")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGBox3D2" unique_id=1047202318]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.14802578, 0.13235527, 0)
+operation = 2
+size = Vector3(0.092, 0.6, 0.8)
+material = SubResource("StandardMaterial3D_jm57a")
+
+[node name="MapViewport" type="SubViewport" parent="." unique_id=2024812890]
+
+[node name="GridContainer" type="GridContainer" parent="MapViewport" unique_id=2115926741]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/h_separation = 24
+theme_override_constants/v_separation = 24
+columns = 2
+
+[node name="Corner" type="Control" parent="MapViewport/GridContainer" unique_id=648831097]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MapViewport/GridContainer" unique_id=1905540112]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 24
+
+[node name="A" type="Label" parent="MapViewport/GridContainer/HBoxContainer" unique_id=1350140948]
+layout_mode = 2
+size_flags_horizontal = 6
+text = "A"
+
+[node name="B" type="Label" parent="MapViewport/GridContainer/HBoxContainer" unique_id=945592728]
+layout_mode = 2
+size_flags_horizontal = 6
+text = "B"
+
+[node name="C" type="Label" parent="MapViewport/GridContainer/HBoxContainer" unique_id=924544737]
+layout_mode = 2
+size_flags_horizontal = 6
+text = "C"
+
+[node name="D" type="Label" parent="MapViewport/GridContainer/HBoxContainer" unique_id=1619442290]
+layout_mode = 2
+size_flags_horizontal = 6
+text = "D"
+
+[node name="E" type="Label" parent="MapViewport/GridContainer/HBoxContainer" unique_id=1440935105]
+layout_mode = 2
+size_flags_horizontal = 6
+text = "E"
+
+[node name="F" type="Label" parent="MapViewport/GridContainer/HBoxContainer" unique_id=1129025904]
+layout_mode = 2
+size_flags_horizontal = 6
+text = "F"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MapViewport/GridContainer" unique_id=437160799]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 24
+
+[node name="1" type="Label" parent="MapViewport/GridContainer/VBoxContainer" unique_id=1852579914]
+layout_mode = 2
+size_flags_vertical = 6
+text = "1"
+
+[node name="2" type="Label" parent="MapViewport/GridContainer/VBoxContainer" unique_id=781567789]
+layout_mode = 2
+size_flags_vertical = 6
+text = "2"
+
+[node name="3" type="Label" parent="MapViewport/GridContainer/VBoxContainer" unique_id=1646882757]
+layout_mode = 2
+size_flags_vertical = 6
+text = "3"
+
+[node name="4" type="Label" parent="MapViewport/GridContainer/VBoxContainer" unique_id=1359936334]
+layout_mode = 2
+size_flags_vertical = 6
+text = "4"
+
+[node name="5" type="Label" parent="MapViewport/GridContainer/VBoxContainer" unique_id=593209687]
+layout_mode = 2
+size_flags_vertical = 6
+text = "5"
+
+[node name="6" type="Label" parent="MapViewport/GridContainer/VBoxContainer" unique_id=309388283]
+layout_mode = 2
+size_flags_vertical = 6
+text = "6"
+
+[node name="Pongs" type="Control" parent="MapViewport/GridContainer" unique_id=1232315093]
+layout_mode = 2
+
+[node name="1" type="Panel" parent="MapViewport/GridContainer/Pongs" unique_id=861832774]
+layout_mode = 0
+offset_left = 128.0
+offset_top = 64.0
+offset_right = 384.0
+offset_bottom = 320.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_aq15r")
+
+[node name="2" type="Panel" parent="MapViewport/GridContainer/Pongs" unique_id=1971255881]
+layout_mode = 0
+offset_left = 96.0
+offset_top = 32.0
+offset_right = 192.0
+offset_bottom = 128.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_aq15r")
+
+[node name="LogViewport" type="SubViewport" parent="." unique_id=467992237]
+
+[node name="ScrollContainer" type="ScrollContainer" parent="LogViewport" unique_id=1282619174]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="LogViewport/ScrollContainer" unique_id=1036691597]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Label" type="Label" parent="LogViewport/ScrollContainer/VBoxContainer" unique_id=1188089397]
+layout_mode = 2
+text = "0011 - Ping Broadcast Sent"

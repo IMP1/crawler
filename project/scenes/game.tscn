@@ -1,0 +1,155 @@
+[gd_scene format=3 uid="uid://bw0cvb78knppp"]
+
+[ext_resource type="PackedScene" uid="uid://trg4tolgg5rk" path="res://objects/player.tscn" id="1_uwrxv"]
+[ext_resource type="Script" uid="uid://dxnpcg6v82jqi" path="res://scenes/game.gd" id="1_yqjtg"]
+[ext_resource type="PackedScene" uid="uid://dd6m4knv85ojw" path="res://objects/crawler.tscn" id="3_lbhrr"]
+[ext_resource type="Script" uid="uid://b3si8bfanpxh5" path="res://ui/game_menu.gd" id="3_lnu2h"]
+[ext_resource type="Texture2D" uid="uid://bgv7b0cteo0v7" path="res://assets/textures/cursors.png" id="5_iywne"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8cj0n"]
+albedo_color = Color(0.73216194, 0.61237097, 0.3811453, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ika0t"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_wl5oy"]
+material = SubResource("StandardMaterial3D_ika0t")
+top_radius = 2.0
+bottom_radius = 4.0
+height = 24.0
+radial_segments = 16
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_uwrxv"]
+sky_top_color = Color(0.2513988, 0.6814339, 0.99999994, 1)
+sky_horizon_color = Color(0.7647641, 0.8423839, 0.9102697, 1)
+ground_bottom_color = Color(0.8117647, 0.7019608, 0.44705883, 1)
+ground_horizon_color = Color(0.84568197, 0.7943603, 0.75991666, 1)
+
+[sub_resource type="Sky" id="Sky_ika0t"]
+sky_material = SubResource("ProceduralSkyMaterial_uwrxv")
+
+[sub_resource type="Environment" id="Environment_wl5oy"]
+background_mode = 2
+background_energy_multiplier = 0.6
+sky = SubResource("Sky_ika0t")
+ambient_light_source = 3
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.1
+volumetric_fog_albedo = Color(1, 0.75686276, 0.39215687, 1)
+volumetric_fog_length = 24.0
+adjustment_enabled = true
+adjustment_contrast = 1.25
+
+[sub_resource type="Gradient" id="Gradient_uwrxv"]
+offsets = PackedFloat32Array(0.6506024, 0.9518072)
+colors = PackedColorArray(0, 0, 0, 0, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_yqjtg"]
+gradient = SubResource("Gradient_uwrxv")
+fill = 1
+fill_from = Vector2(0.5, 0.5173913)
+fill_to = Vector2(1, 0.49565217)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wl5oy"]
+atlas = ExtResource("5_iywne")
+region = Rect2(0, 0, 16, 16)
+
+[node name="Game" type="Node3D" unique_id=1943672069 node_paths=PackedStringArray("menu", "crawler", "player")]
+script = ExtResource("1_yqjtg")
+menu = NodePath("CanvasLayer/Menu")
+crawler = NodePath("Crawler")
+player = NodePath("Crawler/Player3D")
+
+[node name="World" type="Node3D" parent="." unique_id=1829054513]
+process_mode = 1
+
+[node name="ChunkManager" type="Node" parent="World" unique_id=329382723]
+
+[node name="Chunks" type="Node3D" parent="World" unique_id=803192149]
+
+[node name="Ground" type="CSGBox3D" parent="World/Chunks" unique_id=1102248410]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+use_collision = true
+size = Vector3(256, 1, 256)
+material = SubResource("StandardMaterial3D_8cj0n")
+
+[node name="Ground2" type="CSGBox3D" parent="World/Chunks" unique_id=251337248]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -256, -0.5, 0)
+use_collision = true
+size = Vector3(256, 1, 256)
+material = SubResource("StandardMaterial3D_8cj0n")
+
+[node name="Landmarks" type="Node3D" parent="World" unique_id=1965018691]
+
+[node name="CSGMesh3D" type="CSGMesh3D" parent="World/Landmarks" unique_id=1211798802]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -233.11267, 12, 0)
+mesh = SubResource("CylinderMesh_wl5oy")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="World" unique_id=858035199]
+environment = SubResource("Environment_wl5oy")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="World" unique_id=1890293415]
+transform = Transform3D(1, 0, 0, 0, -0.18190002, 0.9833171, 0, -0.9833171, -0.18190002, 0, 9.925859, 0)
+shadow_enabled = true
+
+[node name="Crawler" parent="." unique_id=1698191730 instance=ExtResource("3_lbhrr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5606167, 0)
+
+[node name="Player3D" parent="Crawler" unique_id=1963627922 instance=ExtResource("1_uwrxv")]
+process_mode = 1
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2733295, 1.459585, 3.1857872)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=60268815]
+
+[node name="Menu" type="Control" parent="CanvasLayer" unique_id=1029314641]
+process_mode = 2
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("3_lnu2h")
+
+[node name="Background" type="ColorRect" parent="CanvasLayer/Menu" unique_id=475751795]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.3764706)
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer/Menu/Background" unique_id=620851690]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0.39215687)
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Menu/Background" unique_id=708242372]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_yqjtg")
+stretch_mode = 6
+
+[node name="Cursor" type="TextureRect" parent="CanvasLayer" unique_id=1318623765]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -8.0
+offset_top = -8.0
+offset_right = 8.0
+offset_bottom = 8.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("AtlasTexture_wl5oy")
+stretch_mode = 3

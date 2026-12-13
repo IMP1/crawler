@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://08yi0cfi53qr"]
+
+[ext_resource type="PackedScene" uid="uid://trg4tolgg5rk" path="res://objects/player.tscn" id="1_avm4t"]
+
+[node name="WorldTest" type="Node3D" unique_id=1986806786]
+
+[node name="G7" type="Node3D" parent="." unique_id=1693514469]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 500, 0, 0)
+
+[node name="Ground" type="CSGBox3D" parent="G7" unique_id=1881638949]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+size = Vector3(500, 1, 500)
+
+[node name="H7" type="Node3D" parent="." unique_id=1483501795]
+
+[node name="Ground" type="CSGBox3D" parent="H7" unique_id=306758724]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+size = Vector3(500, 1, 500)
+
+[node name="Player3D" parent="." unique_id=1963627922 instance=ExtResource("1_avm4t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0082431, 0)

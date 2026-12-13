@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://bf6fxkic6628i"]
+
+[node name="Chair" type="Node3D" unique_id=489234614]
+
+[node name="SittingPosition" type="Marker3D" parent="." unique_id=417348423]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.17937845, -0.15438318)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1336529561]
+transform = Transform3D(1, 0, 0, 0, 0.99683064, -0.07955282, 0, 0.07955282, 0.99683064, 0, 0.8080812, 0.38256836)
+size = Vector3(1, 1, 0.23486328)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=1339179071]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0.4142824, -0.03967285)
+size = Vector3(1, 0.21240234, 1.0793457)

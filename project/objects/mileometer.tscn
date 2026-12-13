@@ -1,0 +1,124 @@
+[gd_scene format=3 uid="uid://b7mmnlnnkycfu"]
+
+[ext_resource type="Script" uid="uid://duhliw15yc3k1" path="res://objects/button.gd" id="1_goui7"]
+[ext_resource type="Script" uid="uid://kem2eywdlr68" path="res://objects/mileometer.gd" id="1_s4da0"]
+[ext_resource type="Texture2D" uid="uid://mnh1s00xcmqg" path="res://assets/textures/digits.png" id="2_7r7fx"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vtjhd"]
+albedo_texture = ExtResource("2_7r7fx")
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_wl5oy"]
+lightmap_size_hint = Vector2i(8, 6)
+material = SubResource("StandardMaterial3D_vtjhd")
+add_uv2 = true
+top_radius = 0.2
+bottom_radius = 0.2
+height = 0.1
+radial_segments = 10
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7r7fx"]
+albedo_color = Color(0.52156866, 0.5019608, 0.4509804, 1)
+metallic = 1.0
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_wl5oy"]
+radius = 0.14741835
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7v2pr"]
+albedo_color = Color(0.6509804, 0.654902, 1, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ika0t"]
+material = SubResource("StandardMaterial3D_7v2pr")
+top_radius = 0.06689453
+bottom_radius = 0.06689453
+height = 0.110839844
+
+[node name="Mileometer" type="Node3D" unique_id=1769253748]
+script = ExtResource("1_s4da0")
+
+[node name="DigitsActive" type="Node3D" parent="." unique_id=1096756915]
+transform = Transform3D(-4.371139e-08, -1, 0, 0.30901697, -1.3507561e-08, 0.95105654, -0.95105654, 4.1572e-08, 0.30901697, 0.100627095, 0, 0.30737954)
+
+[node name="1" type="MeshInstance3D" parent="DigitsActive" unique_id=1214007478]
+mesh = SubResource("CylinderMesh_wl5oy")
+
+[node name="2" type="MeshInstance3D" parent="DigitsActive" unique_id=136958072]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.11, 0)
+mesh = SubResource("CylinderMesh_wl5oy")
+
+[node name="3" type="MeshInstance3D" parent="DigitsActive" unique_id=684784723]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.22, 0)
+mesh = SubResource("CylinderMesh_wl5oy")
+
+[node name="4" type="MeshInstance3D" parent="DigitsActive" unique_id=392784101]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.33, 0)
+mesh = SubResource("CylinderMesh_wl5oy")
+
+[node name="5" type="MeshInstance3D" parent="DigitsActive" unique_id=1172602339]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.44, 0)
+mesh = SubResource("CylinderMesh_wl5oy")
+
+[node name="DigitsTotal" type="Node3D" parent="." unique_id=460109865]
+transform = Transform3D(-4.371139e-08, -1, 0, 0.30901697, -1.3507561e-08, 0.95105654, -0.95105654, 4.1572e-08, 0.30901697, 0.24103908, 0.06139922, -0.06814383)
+
+[node name="1" type="MeshInstance3D" parent="DigitsTotal" unique_id=258705444]
+transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 0, 0, 0)
+mesh = SubResource("CylinderMesh_wl5oy")
+
+[node name="2" type="MeshInstance3D" parent="DigitsTotal" unique_id=1342593883]
+transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 0, 0.08, 0)
+mesh = SubResource("CylinderMesh_wl5oy")
+
+[node name="3" type="MeshInstance3D" parent="DigitsTotal" unique_id=1653743972]
+transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 0, 0.16, 0)
+mesh = SubResource("CylinderMesh_wl5oy")
+
+[node name="4" type="MeshInstance3D" parent="DigitsTotal" unique_id=1291497600]
+transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 0, 0.24, 0)
+mesh = SubResource("CylinderMesh_wl5oy")
+
+[node name="5" type="MeshInstance3D" parent="DigitsTotal" unique_id=218578694]
+transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 0, 0.32, 0)
+mesh = SubResource("CylinderMesh_wl5oy")
+
+[node name="6" type="MeshInstance3D" parent="DigitsTotal" unique_id=834797086]
+transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 0, 0.4, 0)
+mesh = SubResource("CylinderMesh_wl5oy")
+
+[node name="7" type="MeshInstance3D" parent="DigitsTotal" unique_id=1337199720]
+transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 0, 0.48, 0)
+mesh = SubResource("CylinderMesh_wl5oy")
+
+[node name="Cover" type="CSGBox3D" parent="." unique_id=1447007977]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.02870959, 0.1262207)
+size = Vector3(1, 0.43722534, 0.8125)
+material = SubResource("StandardMaterial3D_7r7fx")
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="Cover" unique_id=1793411983]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, -0.119372904, -0.030139804, 0.1722987)
+operation = 2
+radius = 0.28466797
+height = 0.6220703
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Cover/CSGCylinder3D" unique_id=1263916374]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.2498779)
+operation = 2
+size = Vector3(0.34765625, 1, 0.15307617)
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="Cover" unique_id=700554370]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 0.0010390878, -0.043818057, -0.1831941)
+operation = 2
+radius = 0.28466797
+height = 0.5498047
+
+[node name="Button3D" type="Area3D" parent="." unique_id=18369264]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.34387127, 0.12428376, 0.31289345)
+script = ExtResource("1_goui7")
+metadata/_custom_type_script = "uid://duhliw15yc3k1"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Button3D" unique_id=909134993]
+shape = SubResource("SphereShape3D_wl5oy")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Button3D" unique_id=855177065]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.037841827, 0)
+mesh = SubResource("CylinderMesh_ika0t")
