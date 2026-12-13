@@ -2,21 +2,12 @@
 
 [ext_resource type="PackedScene" uid="uid://trg4tolgg5rk" path="res://objects/player.tscn" id="1_uwrxv"]
 [ext_resource type="Script" uid="uid://dxnpcg6v82jqi" path="res://scenes/game.gd" id="1_yqjtg"]
+[ext_resource type="Terrain3DMaterial" uid="uid://cp3yx2yk1pxlc" path="res://world/terrain_3d_material.tres" id="2_gee14"]
+[ext_resource type="Script" uid="uid://dbndw8p05yam7" path="res://addons/terrain_3d/utils/terrain_3d_objects.gd" id="2_p57ef"]
+[ext_resource type="Terrain3DAssets" uid="uid://cdrpfl6qlxkia" path="res://world/terrain_3d_assets.tres" id="3_0tnpc"]
 [ext_resource type="PackedScene" uid="uid://dd6m4knv85ojw" path="res://objects/crawler.tscn" id="3_lbhrr"]
 [ext_resource type="Script" uid="uid://b3si8bfanpxh5" path="res://ui/game_menu.gd" id="3_lnu2h"]
 [ext_resource type="Texture2D" uid="uid://bgv7b0cteo0v7" path="res://assets/textures/cursors.png" id="5_iywne"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8cj0n"]
-albedo_color = Color(0.73216194, 0.61237097, 0.3811453, 1)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ika0t"]
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_wl5oy"]
-material = SubResource("StandardMaterial3D_ika0t")
-top_radius = 2.0
-bottom_radius = 4.0
-height = 24.0
-radial_segments = 16
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_uwrxv"]
 sky_top_color = Color(0.2513988, 0.6814339, 0.99999994, 1)
@@ -32,12 +23,20 @@ background_mode = 2
 background_energy_multiplier = 0.6
 sky = SubResource("Sky_ika0t")
 ambient_light_source = 3
-volumetric_fog_enabled = true
 volumetric_fog_density = 0.1
 volumetric_fog_albedo = Color(1, 0.75686276, 0.39215687, 1)
 volumetric_fog_length = 24.0
 adjustment_enabled = true
 adjustment_contrast = 1.25
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ika0t"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_wl5oy"]
+material = SubResource("StandardMaterial3D_ika0t")
+top_radius = 2.0
+bottom_radius = 4.0
+height = 24.0
+radial_segments = 16
 
 [sub_resource type="Gradient" id="Gradient_uwrxv"]
 offsets = PackedFloat32Array(0.6506024, 0.9518072)
@@ -62,34 +61,32 @@ player = NodePath("Crawler/Player3D")
 [node name="World" type="Node3D" parent="." unique_id=1829054513]
 process_mode = 1
 
-[node name="ChunkManager" type="Node" parent="World" unique_id=329382723]
-
-[node name="Chunks" type="Node3D" parent="World" unique_id=803192149]
-
-[node name="Ground" type="CSGBox3D" parent="World/Chunks" unique_id=1102248410]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
-use_collision = true
-size = Vector3(256, 1, 256)
-material = SubResource("StandardMaterial3D_8cj0n")
-
-[node name="Ground2" type="CSGBox3D" parent="World/Chunks" unique_id=251337248]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -256, -0.5, 0)
-use_collision = true
-size = Vector3(256, 1, 256)
-material = SubResource("StandardMaterial3D_8cj0n")
-
-[node name="Landmarks" type="Node3D" parent="World" unique_id=1965018691]
-
-[node name="CSGMesh3D" type="CSGMesh3D" parent="World/Landmarks" unique_id=1211798802]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -233.11267, 12, 0)
-mesh = SubResource("CylinderMesh_wl5oy")
-
 [node name="WorldEnvironment" type="WorldEnvironment" parent="World" unique_id=858035199]
 environment = SubResource("Environment_wl5oy")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="World" unique_id=1890293415]
 transform = Transform3D(1, 0, 0, 0, -0.18190002, 0.9833171, 0, -0.9833171, -0.18190002, 0, 9.925859, 0)
 shadow_enabled = true
+
+[node name="Terrain3D" type="Terrain3D" parent="World" unique_id=1988696820 node_paths=PackedStringArray("light_target")]
+data_directory = "res://world"
+material = ExtResource("2_gee14")
+assets = ExtResource("3_0tnpc")
+light_target = NodePath("../DirectionalLight3D")
+displacement_sharpness = 0.5
+show_checkered = true
+top_level = true
+metadata/_edit_lock_ = true
+
+[node name="Terrain3DObjects" type="Node3D" parent="World" unique_id=1195422576]
+script = ExtResource("2_p57ef")
+metadata/_custom_type_script = "uid://dbndw8p05yam7"
+
+[node name="Landmarks" type="Node3D" parent="World" unique_id=1965018691]
+
+[node name="CSGMesh3D" type="CSGMesh3D" parent="World/Landmarks" unique_id=1211798802]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -233.11267, 12, 0)
+mesh = SubResource("CylinderMesh_wl5oy")
 
 [node name="Crawler" parent="." unique_id=1698191730 instance=ExtResource("3_lbhrr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5606167, 0)

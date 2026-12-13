@@ -33,11 +33,12 @@ radius = 0.08544922
 [sub_resource type="BoxShape3D" id="BoxShape3D_wl5oy"]
 size = Vector3(0.6712036, 0.522583, 0.43652344)
 
-[node name="DrivingControls" type="Node3D" unique_id=1005137231 node_paths=PackedStringArray("steering_wheel_button", "throttle_button", "throttle_pivot", "steering_wheel_pivot")]
+[node name="DrivingControls" type="Node3D" unique_id=1005137231 node_paths=PackedStringArray("steering_wheel_button", "throttle_button", "throttle_pivot", "throttle_mesh", "steering_wheel_pivot")]
 script = ExtResource("1_vqfw5")
 steering_wheel_button = NodePath("SteeringWheel/DraggableButton3D")
 throttle_button = NodePath("HandlePivot/DraggableButton3D")
 throttle_pivot = NodePath("HandlePivot")
+throttle_mesh = NodePath("HandlePivot/CSGMesh3D")
 steering_wheel_pivot = NodePath("SteeringWheel")
 
 [node name="Cover" type="CSGBox3D" parent="." unique_id=1832389014]
@@ -67,18 +68,18 @@ material = SubResource("StandardMaterial3D_6h23q")
 transform = Transform3D(1, 0, 0, 0, 1.0000001, 0, 0, 0, 1.0000001, 0.44894034, -0.72329926, 0)
 
 [node name="CSGMesh3D" type="CSGMesh3D" parent="HandlePivot" unique_id=220472138]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0109293, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.011, 0)
 mesh = SubResource("CylinderMesh_bthsy")
 
-[node name="CSGMesh3D2" type="CSGMesh3D" parent="HandlePivot" unique_id=1206153008]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2153703, 0)
+[node name="CSGMesh3D2" type="CSGMesh3D" parent="HandlePivot/CSGMesh3D" unique_id=1206153008]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.20444092, 0)
 mesh = SubResource("CylinderMesh_ika0t")
 
 [node name="DraggableButton3D" type="Area3D" parent="HandlePivot" unique_id=1970282040]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3002945, 0)
 script = ExtResource("1_6h23q")
-movement_scale = Vector2(0, 0.5)
-min_y = -18.0
+movement_scale = Vector2(0.2, 0.5)
+min_y = 0.0
 max_y = 18.0
 metadata/_custom_type_script = "uid://bs321308kvfoi"
 

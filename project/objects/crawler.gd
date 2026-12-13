@@ -38,8 +38,8 @@ func _ready() -> void:
 	_airlock_button_outer_2.pressed.connect(enter_crawler)
 	_chair_button.pressed.connect(sit_down)
 	_driving_controls.throttle_changed.connect(func(new_throttle: float) -> void: 
-		var minval := _driving_controls.throttle_button.min_y
-		var maxval := _driving_controls.throttle_button.max_y
+		var minval := -18#_driving_controls.throttle_button.min_y
+		var maxval := 18#_driving_controls.throttle_button.max_y
 		print("throttle at %.2f (from %.1f to %1.f)" % [new_throttle, minval, maxval])
 		speed = -remap(new_throttle, minval, maxval, -max_speed, max_speed) # m/s
 		print("speed changed to %.2f" % speed))
