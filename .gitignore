@@ -1,0 +1,17 @@
+~*.dll
+
+.godot/
+.nomedia
+
+.import/
+export.cfg
+export_credentials.cgf
+*.tmp
+
+*.translation
+
+*.exe
+
+*.bbmodel
+references/
+
